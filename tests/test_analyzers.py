@@ -1,6 +1,6 @@
 
-from pathlib import Path
 import json
+from pathlib import Path
 
 import app.analyzers as analyzers
 

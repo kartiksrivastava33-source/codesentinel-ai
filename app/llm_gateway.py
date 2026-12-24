@@ -9,7 +9,6 @@ from app.observability import log_event
 from app.retrieval import related_definitions
 from app.verifier import verify
 
-
 SYSTEM_PROMPT = """You are a senior software engineer performing a precise, evidence-based code review.
 
 SECURITY:
@@ -413,7 +412,7 @@ def review_with_llm(
         if rows and settings.verify_findings:
             checked_tokens = []
 
-            def verifier_call(content, system):
+            def verifier_call(content, system, checked_tokens=checked_tokens):
                 result = _call(content, system)
                 checked_tokens.append(result[1])
                 return result

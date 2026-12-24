@@ -10,7 +10,6 @@ from pathlib import Path
 
 from app.schemas import Finding
 
-
 EXCLUDED_DIRS = {
     ".git",
     ".venv",
@@ -31,7 +30,6 @@ EXCLUDED_DIRS = {
 
 def _run(command, cwd, timeout=45):
     """Run an analyzer without allowing it to consume MCP server input."""
-    import subprocess
     from pathlib import Path
 
     try:
