@@ -208,4 +208,7 @@ python -m pytest --cov=app --cov-report=term-missing
 
 ---
 
+## Project Status
+CodeSentinel AI v1.0 — Initial release.
+
 **CodeSentinel AI — Combining static analysis and AI reasoning to make code review more accessible.**
