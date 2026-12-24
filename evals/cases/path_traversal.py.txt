@@ -1,0 +1,3 @@
+def read_upload(name):
+    with open("/srv/uploads/" + name) as handle:
+        return handle.read()

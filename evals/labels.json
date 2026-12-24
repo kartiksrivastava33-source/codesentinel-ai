@@ -1,0 +1,72 @@
+{
+  "sql_injection.py": [
+    2
+  ],
+  "shell_injection.py": [
+    5
+  ],
+  "pickle_load.py": [
+    5
+  ],
+  "secret.py": [
+    1
+  ],
+  "mutable_default.py": [
+    1
+  ],
+  "off_by_one.py": [
+    2
+  ],
+  "path_traversal.py": [
+    2
+  ],
+  "missing_auth.py": [
+    2
+  ],
+  "safe_query.py": [],
+  "safe_subprocess.py": [],
+  "safe_secret.py": [],
+  "safe_math.py": [],
+  "div_zero.py": [
+    2
+  ],
+  "bare_except.py": [
+    4
+  ],
+  "eval_input.py": [
+    2
+  ],
+  "yaml_load.py": [
+    4
+  ],
+  "weak_hash.py": [
+    4
+  ],
+  "late_binding.py": [
+    2
+  ],
+  "binary_search.py": [
+    8
+  ],
+  "file_leak.py": [
+    2
+  ],
+  "tls_off.py": [
+    4
+  ],
+  "weak_token.py": [
+    4
+  ],
+  "mutate_iter.py": [
+    4
+  ],
+  "wrong_compare.py": [
+    2
+  ],
+  "safe_mean.py": [],
+  "safe_with.py": [],
+  "safe_token.py": [],
+  "safe_yaml.py": [],
+  "safe_default.py": [],
+  "safe_last.py": []
+}

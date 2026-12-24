@@ -1,0 +1,3 @@
+def delete_account(request, db):
+    db.delete_user(request.json["user_id"])
+    return {"ok": True}

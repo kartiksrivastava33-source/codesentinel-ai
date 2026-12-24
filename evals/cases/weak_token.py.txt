@@ -1,0 +1,4 @@
+import random
+
+def reset_token():
+    return str(random.random())

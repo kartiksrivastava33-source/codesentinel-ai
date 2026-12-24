@@ -1,0 +1,2 @@
+def makers():
+    return [lambda: i for i in range(3)]

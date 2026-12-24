@@ -1,0 +1,2 @@
+def git_status(run):
+    return run(["git", "status"], check=True)

@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "CodeSentinel AI",
+  "version": "1.0.0",
+  "description": "Review the GitHub repository or pull request you are viewing.",
+  "permissions": ["sidePanel", "storage"],
+  "host_permissions": ["https://github.com/*", "http://127.0.0.1/*", "http://localhost/*"],
+  "optional_host_permissions": ["https://*/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Open CodeSentinel" }
+}

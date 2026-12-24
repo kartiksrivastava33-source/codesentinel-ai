@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "CodeSentinel AI",
+  "version": "1.0.0",
+  "description": "Review LeetCode solutions with your CodeSentinel AI backend.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["https://leetcode.com/*", "https://*.leetcode.com/*", "http://127.0.0.1:8000/*", "http://localhost:8000/*"],
+  "action": {"default_title": "CodeSentinel AI", "default_popup": "popup.html"},
+  "background": {"service_worker": "background.js"},
+  "content_scripts": [{"matches": ["https://leetcode.com/*", "https://*.leetcode.com/*"], "js": ["content.js"], "run_at": "document_idle"}]
+}

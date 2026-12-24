@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CodeSentinel AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <div class="logo">CS</div>
+      <div>
+        <h1>CodeSentinel <span>AI</span></h1>
+        <small>Your coding solution reviewer</small>
+      </div>
+    </header>
+
+    <div id="pageStatus" class="notice">Checking current tab…</div>
+
+    <label for="mode">Review mode</label>
+    <select id="mode">
+      <option value="leetcode">LeetCode / Code Snippet</option>
+      <option value="repository">GitHub Repository</option>
+      <option value="pull_request">GitHub Pull Request</option>
+    </select>
+
+    <section id="snippetSection">
+      <label for="language">Programming language</label>
+      <select id="language">
+        <option value="python">Python</option>
+        <option value="javascript">JavaScript</option>
+        <option value="typescript">TypeScript</option>
+        <option value="java">Java</option>
+        <option value="cpp">C++</option>
+        <option value="c">C</option>
+        <option value="go">Go</option>
+        <option value="rust">Rust</option>
+      </select>
+
+      <div class="labelrow">
+        <label for="code">Your solution</label>
+        <button id="extractBtn" class="link" type="button">
+          Get from LeetCode
+        </button>
+      </div>
+
+      <textarea id="code" placeholder="Extract your LeetCode solution or paste code here."
+        spellcheck="false"></textarea>
+
+      <label for="context">Problem description (optional)</label>
+      <textarea id="context" class="context" placeholder="Problem description will appear here."></textarea>
+    </section>
+
+    <section id="githubSection" class="hidden">
+      <label for="githubUrl">GitHub URL</label>
+      <input id="githubUrl" type="url" placeholder="https://github.com/owner/repository">
+
+      <div id="branchSection">
+        <label for="branch">Branch (optional)</label>
+        <input id="branch" type="text" placeholder="main">
+      </div>
+
+      <p class="notice">
+        Repository mode reviews the repository.
+        Pull request mode reviews the changes in the specified PR.
+      </p>
+    </section>
+
+    <button id="reviewBtn" class="primary" type="button">
+      Review my code
+    </button>
+
+    <p id="status" class="status">
+      Backend: http://127.0.0.1:8000
+    </p>
+
+    <section id="results" class="hidden">
+      <div class="labelrow">
+        <h2>Review results</h2>
+        <span id="count" class="count"></span>
+      </div>
+
+      <p id="summary" class="summary"></p>
+      <div id="complexity" class="complexity hidden"></div>
+      <div id="findings"></div>
+      <p id="guidance" class="summary"></p>
+    </section>
+
+    <footer>
+      Code is reviewed, never executed or changed.
+    </footer>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+
+</html>

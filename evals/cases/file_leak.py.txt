@@ -1,0 +1,3 @@
+def first(path):
+    f = open(path)
+    return f.readline()

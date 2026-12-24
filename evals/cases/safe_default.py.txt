@@ -1,0 +1,4 @@
+def add(x, xs=None):
+    xs = [] if xs is None else xs
+    xs.append(x)
+    return xs

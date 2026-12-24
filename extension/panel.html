@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CodeSentinel AI</title>
+<style>
+  body { font: 13px system-ui, sans-serif; margin: 0; padding: 14px; background: #0d1117; color: #e6edf3; }
+  h1 { font-size: 17px; margin: 0 0 10px; }
+  input, button { box-sizing: border-box; width: 100%; padding: 8px; margin-bottom: 8px; border-radius: 6px;
+    border: 1px solid #30363d; background: #161b22; color: inherit; }
+  button { background: #2f6feb; border: 0; cursor: pointer; font-weight: 600; }
+  button:disabled { opacity: .5; cursor: default; }
+  details.finding { border: 1px solid #30363d; border-left: 4px solid #8b949e; border-radius: 6px; padding: 8px; margin-top: 8px; }
+  details.critical, details.high { border-left-color: #f85149; }
+  details.medium { border-left-color: #d29922; }
+  summary { cursor: pointer; }
+  pre { white-space: pre-wrap; word-break: break-word; background: #161b22; padding: 8px; border-radius: 6px; }
+  .muted { color: #8b949e; word-break: break-all; }
+</style>
+</head>
+<body>
+  <h1>🛡️ CodeSentinel AI</h1>
+  <p id="target" class="muted"></p>
+  <button id="review" disabled>Review this page</button>
+  <details>
+    <summary>Settings</summary>
+    <input id="api" placeholder="API URL">
+    <input id="key" type="password" placeholder="API key (optional)">
+    <button id="save">Save</button>
+  </details>
+  <p id="status"></p>
+  <div id="results"></div>
+  <script src="panel.js"></script>
+</body>
+</html>
