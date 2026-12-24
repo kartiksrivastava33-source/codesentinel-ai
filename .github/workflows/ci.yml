@@ -23,7 +23,7 @@ jobs:
         run: ruff check .
 
       - name: Run tests
-        run: pytest -q
+        run: python -m pytest -q
 
       - name: Run evaluations
         run: python -m evals.run_evals
