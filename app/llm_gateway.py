@@ -64,7 +64,9 @@ Rules:
 
 
 BATCH_CHARS = 12000
-MAX_BATCHES = 5
+# Review up to 12 chunks per repository scan. This covers the 11-chunk DVNA
+# benchmark while retaining a hard ceiling on model cost for unusually large repos.
+MAX_BATCHES = 12
 
 
 def make_batches(file_summaries, changed_files=None):
@@ -273,7 +275,9 @@ def review_with_llm(
         "completion_tokens": 0,
         "latency_seconds": 0.0,
         "batches_reviewed": 0,
+        "batches_total": 0,
         "batches_skipped": 0,
+        "batch_coverage_percent": 0.0,
     }
 
     if not settings.llm_enabled:
@@ -297,6 +301,7 @@ def review_with_llm(
             for batch in batches
         ]
 
+    usage["batches_total"] = len(batches)
     usage["batches_skipped"] = max(0, len(batches) - MAX_BATCHES)
 
     findings = []
@@ -370,6 +375,10 @@ def review_with_llm(
         time.monotonic() - start,
         3,
     )
+    usage["batch_coverage_percent"] = round(
+        usage["batches_reviewed"] / usage["batches_total"] * 100,
+        1,
+    ) if usage["batches_total"] else 100.0
 
     log_event("llm_review_completed", **usage)
 
