@@ -37,18 +37,19 @@ def _verification_context(findings, code, radius=60):
             if section_path.replace("\\", "/") != path:
                 continue
             numbered = []
-            for index, line in enumerate(lines):
-                match = re.match(r"^\s*(\d+):", line)
+            for line in lines:
+                match = re.match(r"^\\s*(\\d+):", line)
                 if match:
                     number = int(match.group(1))
                     if max(1, target - radius) <= number <= target + radius:
                         numbered.append(line)
             if numbered:
-                selected.append(f"### {section_path}\n" + "\n".join(numbered))
+                selected.append(f"### {section_path}\\n" + "\\n".join(numbered))
 
     # If source headings or line numbers are malformed, preserve correctness
     # by falling back to the original complete batch rather than guessing.
-    return "\n\n".join(dict.fromkeys(selected)) if selected else code
+    return "\\n\\n".join(dict.fromkeys(selected)) if selected else code
+
 
 PROMPT = """
 You are an independent, highly skeptical code-review verifier.
@@ -127,14 +128,14 @@ def verify(findings, code, call):
     if not findings:
         return []
 
-    listed = "\n\n".join(
+    listed = "\\n\\n".join(
         (
-            f"FINDING INDEX: {i}\n"
-            f"Title: {f.get('title', '')}\n"
-            f"Description: {f.get('description', '')}\n"
-            f"File: {f.get('file_path', '')}\n"
-            f"Line: {f.get('line', '')}\n"
-            f"Evidence: {f.get('evidence', '')}\n"
+            f"FINDING INDEX: {i}\\n"
+            f"Title: {f.get('title', '')}\\n"
+            f"Description: {f.get('description', '')}\\n"
+            f"File: {f.get('file_path', '')}\\n"
+            f"Line: {f.get('line', '')}\\n"
+            f"Evidence: {f.get('evidence', '')}\\n"
         )
         for i, f in enumerate(findings)
     )
@@ -145,10 +146,10 @@ def verify(findings, code, call):
         (
             "Inspect the supplied source context and verify each finding. "
             "The context includes numbered lines around each reported location. "
-            "If it does not establish the claim, reject the finding.\n\n"
-            "SOURCE CODE CONTEXT:\n"
-            f"{focused_code}\n\n"
-            "PROPOSED FINDINGS:\n"
+            "If it does not establish the claim, reject the finding.\\n\\n"
+            "SOURCE CODE CONTEXT:\\n"
+            f"{focused_code}\\n\\n"
+            "PROPOSED FINDINGS:\\n"
             f"{listed}"
         ),
         PROMPT,
