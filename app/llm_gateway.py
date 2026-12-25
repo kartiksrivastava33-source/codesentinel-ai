@@ -261,6 +261,8 @@ def review_with_llm(
         "verifier_calls": 0,
         "verifier_prompt_tokens": 0,
         "verifier_completion_tokens": 0,
+        "models_used": [],
+        "fallback_calls": 0,
     }
 
     if not settings.llm_enabled:
@@ -312,6 +314,12 @@ def review_with_llm(
                 result = _call(content, system)
                 checked_tokens.append(result[1])
                 usage["verifier_calls"] += 1
+                verifier_model, verifier_fallback = result[2], result[3]
+                if verifier_model and verifier_model not in usage["models_used"]:
+                    usage["models_used"].append(verifier_model)
+                if verifier_fallback:
+                    usage["fallback_calls"] += 1
+                    usage["fallback_used"] = True
                 return result
 
             try:
@@ -339,6 +347,10 @@ def review_with_llm(
         findings.extend(rows)
 
         usage["model"] = model
+        if model and model not in usage["models_used"]:
+            usage["models_used"].append(model)
+        if fallback:
+            usage["fallback_calls"] += 1
         usage["fallback_used"] = usage["fallback_used"] or fallback
 
         usage["prompt_tokens"] += (
