@@ -9,7 +9,7 @@
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-1C3C3C)](https://www.langchain.com/langgraph)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**[GitHub Repository](https://github.com/kartiksrivastava33-source/codesentinel-ai) · [Live API Health](https://codesentinel-ai.duckdns.org/health) · [API Documentation](https://codesentinel-ai.duckdns.org/docs)**
+**[Live Dashboard](https://codesentinel-ai-8asw2dv32mrdedqzwbsyzx.streamlit.app/) · [GitHub Repository](https://github.com/kartiksrivastava33-source/codesentinel-ai) · [API Health](https://codesentinel-ai.duckdns.org/health) · [API Documentation](https://codesentinel-ai.duckdns.org/docs)**
 
 </div>
 
@@ -21,16 +21,38 @@ CodeSentinel AI is an AI-assisted code review platform that combines large langu
 
 It is designed as a practical review assistant—not as a replacement for human security review or automated test execution.
 
-## Try it
+## Live demo
 
-The hosted backend is deployed and its public health endpoint is available:
+**[Launch the CodeSentinel AI dashboard](https://codesentinel-ai-8asw2dv32mrdedqzwbsyzx.streamlit.app/)**
+
+The dashboard connects to the hosted FastAPI backend. Recruiters and visitors can try the available review modes through the dashboard without configuring their own API credentials. The API key is stored in server-side Streamlit secrets.
 
 - **API health:** https://codesentinel-ai.duckdns.org/health
 - **Interactive API docs:** https://codesentinel-ai.duckdns.org/docs
 
-The Streamlit dashboard is configured to use the hosted API. The dashboard URL should be added here once its public deployment URL is confirmed. Recruiters using the hosted dashboard should not need to configure API credentials; those are held in the dashboard's server-side secrets.
+The backend must be running for live reviews to work. The dashboard URL may still open when the backend is stopped, but review requests will not complete.
 
-To try the API directly, use the interactive documentation. Protected review endpoints require the project's API key, so the hosted dashboard is the intended public-facing experience.
+## Screenshots
+
+### Dashboard
+
+![CodeSentinel AI dashboard](screenshots/01-dashboard.png)
+
+### Repository review
+
+![Repository review interface](screenshots/02-repository-review.png)
+
+### Review summary
+
+![CodeSentinel AI review summary](screenshots/03-review-summary.png)
+
+### Finding details and remediation
+
+![Detailed vulnerability finding](screenshots/04-vulnerability-details.png)
+
+### Additional application view
+
+![Additional CodeSentinel AI screenshot](screenshots/05-additional-screenshot.png)
 
 ## What it can review
 
@@ -79,7 +101,7 @@ A hybrid configuration was evaluated on a small, hand-labelled dataset containin
 
 These are results from the local labelled evaluation, not a claim of production detection accuracy. The dataset is small, hand-labelled, and uses a line-based matching rule. False positives remain an area for improvement. Results can vary with model/provider configuration.
 
-A separate DVNA repository run reviewed **21 source files across 9/9 generated batches** and returned five source-supported security candidates. That run took **44.9 seconds**. Batch coverage means all generated batches were processed; it does not mean all vulnerabilities were detected.
+A separate DVNA repository review was also performed. Its findings are candidate issues supported by inspected source patterns; they were not confirmed through exploitation. Batch coverage refers to processing generated batches, not guaranteed vulnerability detection.
 
 ## Architecture and technology
 
@@ -190,10 +212,10 @@ The evaluation suite is intended for regression measurement. Its small labelled 
 - The labelled evaluation set is small and hand-curated.
 - Secret detection is pattern-based and cannot guarantee detection of all credentials.
 - Automated fixes are not applied; the system provides recommendations.
-- The hosted dashboard URL should be added to this README after confirming the public app address.
 
 ## Project links
 
+- **Live dashboard:** https://codesentinel-ai-8asw2dv32mrdedqzwbsyzx.streamlit.app/
 - **Source code:** https://github.com/kartiksrivastava33-source/codesentinel-ai
 - **Live API health:** https://codesentinel-ai.duckdns.org/health
 - **Interactive API docs:** https://codesentinel-ai.duckdns.org/docs
