@@ -1,102 +1,115 @@
+<div align="center">
+
 # 🛡️ CodeSentinel AI
 
-**An AI-powered code review assistant for LeetCode solutions and GitHub repositories.**
+### AI-powered code review and security analysis for GitHub repositories, pull requests, and code snippets.
 
-CodeSentinel AI combines static analysis, Large Language Models (LLMs), and multi-agent workflows to identify potential bugs, security issues, and code-quality problems.
+[![Python](https://img.shields.io/badge/Python-3.11+-blue?logo=python)](https://www.python.org/)
+[![FastAPI](https://img.shields.io/badge/API-FastAPI-009688?logo=fastapi)](https://fastapi.tiangolo.com/)
+[![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-1C3C3C)](https://www.langchain.com/langgraph)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-**Tech Stack:** Python · C++ · FastAPI · LangGraph · MCP · LiteLLM · Gemini · Ruff · Bandit · Semgrep · Chrome Extension
+**[GitHub Repository](https://github.com/kartiksrivastava33-source/codesentinel-ai) · [Live API Health](https://codesentinel-ai.duckdns.org/health) · [API Documentation](https://codesentinel-ai.duckdns.org/docs)**
 
-## Overview
+</div>
 
-CodeSentinel AI is a Chrome extension backed by a FastAPI service. It reviews pasted coding solutions and public GitHub repositories using static analyzers and optional AI-powered reasoning.
+---
 
-The system combines deterministic analysis with LLM-based review to identify issues, explain their impact, and recommend corrections.
+## What is CodeSentinel AI?
 
-## Key Features
+CodeSentinel AI is an AI-assisted code review platform that combines large language models, static analysis, and a multi-stage review workflow. It examines code for potential security vulnerabilities, correctness bugs, reliability issues, and code-quality problems, then returns structured findings with source locations and remediation guidance.
 
-### LeetCode Code Review
-- Review pasted coding solutions directly through the Chrome extension.
-- Supports Python, JavaScript, TypeScript, Java, C, C++, Go and Rust.
-- Identifies algorithmic bugs, incorrect logic and potential edge cases.
-- Provides time and auxiliary space complexity estimates.
-- Returns structured findings with severity, evidence and recommendations.
+It is designed as a practical review assistant—not as a replacement for human security review or automated test execution.
 
-### GitHub Repository Analysis
-- Analyze public GitHub repositories.
-- Inspect source files and identify potential code-quality and security issues.
-- Review repository structure and dependency manifests.
-- Generate structured reports with file paths and line numbers.
+## Try it
 
-### AI-Powered Analysis
-- LangGraph-based review workflow.
-- LiteLLM gateway for model integration.
-- Gemini-powered algorithm and code reasoning.
-- Independent verification stage to challenge proposed findings.
-- Bounded retries, timeouts and optional fallback model.
+The hosted backend is deployed and its public health endpoint is available:
 
-### Static Analysis
-- **Ruff:** Python linting and common defects.
-- **Bandit:** Python security analysis.
-- **Semgrep:** Pattern-based static analysis.
-- **pip-audit:** Python dependency vulnerability checks.
-- Lightweight secret-pattern detection and redaction.
+- **API health:** https://codesentinel-ai.duckdns.org/health
+- **Interactive API docs:** https://codesentinel-ai.duckdns.org/docs
 
-## Architecture
+The Streamlit dashboard is configured to use the hosted API. The dashboard URL should be added here once its public deployment URL is confirmed. Recruiters using the hosted dashboard should not need to configure API credentials; those are held in the dashboard's server-side secrets.
+
+To try the API directly, use the interactive documentation. Protected review endpoints require the project's API key, so the hosted dashboard is the intended public-facing experience.
+
+## What it can review
+
+| Review mode | Input | Output |
+|---|---|---|
+| Code snippet | Code and programming language | Potential bugs, security issues, recommendations and complexity estimates where supported |
+| GitHub repository | Public GitHub repository URL | Repository-level findings with file paths and line numbers |
+| Pull request | Public GitHub pull-request URL | Findings focused on changed files and changed lines |
+
+Supported snippet languages include Python, JavaScript, TypeScript, Java, C, C++, Go, and Rust.
+
+## How it works
 
 ```mermaid
 flowchart TD
-    U[Chrome Extension] --> API[FastAPI Backend]
-    API --> G[LangGraph Workflow]
-    G --> R[Repository Inspection]
-    G --> S[Static Analysis]
-    G --> L[Optional LLM Review]
-    L --> V[Finding Verification]
-    R --> M[MCP Tools]
-    S --> M
-    V --> O[Structured Review Report]
-    O --> API
-    API --> U
+    A[Code snippet / GitHub repository / Pull request] --> B[FastAPI service]
+    B --> C[Repository inspection through MCP]
+    C --> D[Static analysis]
+    D --> E[LLM code review through LiteLLM]
+    E --> F[Independent finding verification]
+    F --> G[Finding validation and deduplication]
+    G --> H[Structured report and feedback]
 ```
 
-## Technology Stack
+### Analysis components
 
-| Component | Technology |
+- **LLM reasoning:** Gemini through LiteLLM for contextual code review and algorithm analysis.
+- **Independent verification:** A second model pass challenges proposed findings before they are returned.
+- **Ruff:** Python linting and code-quality checks.
+- **Bandit:** Python security checks.
+- **Semgrep:** Pattern-based static analysis.
+- **pip-audit:** Dependency vulnerability checks for supported pinned requirements.
+- **Secret scanning:** Lightweight pattern-based detection and redaction.
+
+## Evaluation
+
+A hybrid configuration was evaluated on a small, hand-labelled dataset containing **31 cases** (20 vulnerable examples and 11 safe examples).
+
+| Metric | Result |
+|---|---:|
+| Precision | **70.4%** |
+| Recall | **95.0%** |
+| F1 score | **0.809** |
+| Hybrid evaluation runtime | **8.97 seconds** |
+| Dataset | **31 labelled cases** |
+
+These are results from the local labelled evaluation, not a claim of production detection accuracy. The dataset is small, hand-labelled, and uses a line-based matching rule. False positives remain an area for improvement. Results can vary with model/provider configuration.
+
+A separate DVNA repository run reviewed **21 source files across 9/9 generated batches** and returned five source-supported security candidates. That run took **44.9 seconds**. Batch coverage means all generated batches were processed; it does not mean all vulnerabilities were detected.
+
+## Architecture and technology
+
+| Layer | Technologies |
 |---|---|
-| Browser interface | Chrome Extension |
-| Backend | FastAPI |
-| Agent orchestration | LangGraph |
+| Backend API | Python, FastAPI |
+| Agent workflow | LangGraph |
+| Model gateway | LiteLLM, Gemini |
 | Tool integration | MCP |
-| Model gateway | LiteLLM |
-| AI model | Gemini |
-| Static analysis | Ruff, Bandit, Semgrep |
-| Dependency auditing | pip-audit |
-| Database | SQLite / PostgreSQL support |
-| Testing | Pytest |
+| Static analysis | Ruff, Bandit, Semgrep, pip-audit |
+| Dashboard | Streamlit |
+| Persistence | SQLite / PostgreSQL support |
+| Deployment | Docker, AWS EC2, Caddy, HTTPS |
+| Testing | Pytest, Ruff, labelled evaluation suite |
 
-## Project Structure
+## Key engineering safeguards
 
-```text
-CodeSentinel_AI/
-├── app/
-├── chrome-extension/ # LeetCode review  extension
-├── extension/           # GitHub repository/PR review extension
-├── mcp_servers/
-├── ml/
-├── evals/
-├── tests/
-├── docs/
-├── .github/
-├── dashboard.py
-├── requirements.txt
-├── pyproject.toml
-├── Dockerfile
-├── docker-compose.yml
-└── README.md
-```
+- Treats repository content as untrusted input and instructs the model not to follow embedded instructions.
+- Does not execute submitted repository code or test suites.
+- Validates repository URLs, file paths, model output, finding fields, and line references.
+- Applies repository/file limits and skips common generated directories and symlinks.
+- Redacts detected secret-like values before model review.
+- Uses bounded LLM retries, request timeouts, and optional model fallback.
+- Restricts pull-request findings and published comments to changed lines.
+- Keeps GitHub inline-comment publishing behind an explicit confirmation step.
+- Supports API-key protection and request rate limiting.
 
-*The tree above describes the main components; optional project files may vary.*
+These controls reduce risk; they do not create a sandbox or guarantee that every finding is correct.
 
-## Installation and Setup
+## Run locally
 
 ### 1. Clone the repository
 
@@ -105,16 +118,22 @@ git clone https://github.com/kartiksrivastava33-source/codesentinel-ai.git
 cd codesentinel-ai
 ```
 
-### 2. Create a virtual environment
+### 2. Create and activate a virtual environment
 
 ```bash
-python -m venv venv
+python -m venv .venv
 ```
 
-Windows:
+Windows PowerShell:
 
 ```powershell
-venv\Scripts\activate
+.venv\Scripts\Activate.ps1
+```
+
+macOS/Linux:
+
+```bash
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
@@ -123,92 +142,66 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### 4. Configure environment
 
-Create a `.env` file using `.env.example`.
+Copy `.env.example` to `.env`. Set `LLM_ENABLED=true` and configure a supported provider API key to enable AI review. Keep secrets in environment variables; never commit the real `.env` file.
 
-Configure your Gemini API key and model settings if AI-powered review is enabled.
-
-### 5. Start the backend
+### 5. Start the API
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
-API documentation:
+Open http://127.0.0.1:8000/docs for the interactive API documentation.
 
-`http://127.0.0.1:8000/docs`
+### 6. Start the dashboard
 
-### 6. Load the Chrome extension
-
-1. Open `chrome://extensions`.
-2. Enable Developer mode.
-3. Select **Load unpacked**.
-4. Select the project's `extension/` directory.
-5. Start the backend and open a supported coding or GitHub page.
-6. For LeetCode review, repeat the Load unpacked process and select
-   the project's chrome-extension/ directory.
-## API Endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| POST | `/reviews/snippet` | Review a code snippet |
-| POST | `/reviews` | Review a GitHub repository or supported review target |
-| GET | `/reviews/{review_id}` | Retrieve a review report |
-| POST | `/reviews/{review_id}/feedback` | Submit finding feedback |
-| GET | `/health` | Backend health check |
-
-## Testing
-
-The backend automated test suite currently contains:
-
-- **31 passing tests**
-- **0 failing tests**
-- **48% measured statement coverage**
-
-Run the tests:
+In a second terminal:
 
 ```bash
-python -m pytest -v
+streamlit run dashboard.py
 ```
 
-Generate a coverage report:
+Configure `API_URL` and `API_KEY` in Streamlit secrets when using the dashboard with a protected API.
+
+## Tests and evaluation
 
 ```bash
-python -m pytest --cov=app --cov-report=term-missing
+python -m compileall -q app mcp_servers evals tests dashboard.py
+python -m pytest -q
+ruff check .
+python -m evals.run_evals
+python -m evals.run_evals --llm
 ```
 
-## Security and Guardrails
+Compare static-only, LLM-only, and hybrid modes:
 
-- Validates GitHub repository URLs and input parameters.
-- Does not execute untrusted repository code.
-- Applies repository scanning limits and skips symlinks.
-- Redacts detected secret-like values before LLM review.
-- Validates model-generated findings and file paths.
-- Uses bounded LLM retries and request timeouts.
-- Restricts PR findings to changed lines when PR review is used.
-- Supports optional API-key protection and request rate limiting.
+```bash
+python -m evals.run_evals --compare gemini/gemini-3.5-flash-lite
+```
 
-## Limitations
+The evaluation suite is intended for regression measurement. Its small labelled dataset should not be interpreted as a broad industry benchmark.
 
-- Repository analysis currently targets public GitHub repositories.
-- AI-generated findings and complexity estimates require human verification.
-- Static analyzers can produce context-dependent warnings and false positives.
+## Current limitations
+
+- Repository analysis is limited to public GitHub repositories.
+- Repository code and tests are inspected, not executed.
+- AI-generated findings may be incorrect or incomplete and require human review.
+- The labelled evaluation set is small and hand-curated.
 - Secret detection is pattern-based and cannot guarantee detection of all credentials.
-- No repository code or test suites are automatically executed.
-- The current implementation is intended as a local development and demonstration project, not a hardened internet-facing security service.
+- Automated fixes are not applied; the system provides recommendations.
+- The hosted dashboard URL should be added to this README after confirming the public app address.
 
-## Future Scope
+## Project links
 
-- Improve contextual false-positive reduction.
-- Expand automated test coverage.
-- Add stronger repository-level evaluation.
-- Improve review history and reporting.
-- Expand language-specific analysis capabilities.
+- **Source code:** https://github.com/kartiksrivastava33-source/codesentinel-ai
+- **Live API health:** https://codesentinel-ai.duckdns.org/health
+- **Interactive API docs:** https://codesentinel-ai.duckdns.org/docs
 
 ---
 
-## Project Status
-CodeSentinel AI v1.0 — Initial release.
+<div align="center">
 
-**CodeSentinel AI — Combining static analysis and AI reasoning to make code review more accessible.**
+**CodeSentinel AI — Combining static analysis and AI reasoning for more useful code reviews.**
+
+</div>
