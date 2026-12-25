@@ -309,11 +309,6 @@ def review_with_llm(
     start = time.monotonic()
 
     for batch in batches[:MAX_BATCHES]:
-        related = related_definitions(batch, file_summaries)
-
-        if related:
-            batch += "\nRELATED DEFINITIONS (context only):\n" + related
-
         result = _call(
             batch,
             include_complexity=include_complexity,
