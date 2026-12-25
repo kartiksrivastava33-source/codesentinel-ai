@@ -1,5 +1,54 @@
 
-"""Second agent: independently verify findings and reject false positives."""
+"""Second agent: independently verify findings using focused source context."""
+
+import re
+
+
+def _verification_context(findings, code, radius=60):
+    """Keep complete nearby numbered source lines for each proposed finding."""
+    sections = []
+    current_path = None
+    current_lines = []
+
+    def save_section():
+        if current_path is not None:
+            sections.append((current_path, current_lines[:]))
+
+    for line in code.splitlines():
+        if line.startswith("### "):
+            save_section()
+            current_path = line[4:].strip()
+            current_lines = []
+        elif current_path is not None:
+            current_lines.append(line)
+    save_section()
+
+    selected = []
+    for finding in findings:
+        path = str(finding.get("file_path", "")).replace("\\", "/")
+        try:
+            target = int(finding.get("line", 0))
+        except (TypeError, ValueError):
+            target = 0
+        if not path or target < 1:
+            continue
+
+        for section_path, lines in sections:
+            if section_path.replace("\\", "/") != path:
+                continue
+            numbered = []
+            for index, line in enumerate(lines):
+                match = re.match(r"^\s*(\d+):", line)
+                if match:
+                    number = int(match.group(1))
+                    if max(1, target - radius) <= number <= target + radius:
+                        numbered.append(line)
+            if numbered:
+                selected.append(f"### {section_path}\n" + "\n".join(numbered))
+
+    # If source headings or line numbers are malformed, preserve correctness
+    # by falling back to the original complete batch rather than guessing.
+    return "\n\n".join(dict.fromkeys(selected)) if selected else code
 
 PROMPT = """
 You are an independent, highly skeptical code-review verifier.
