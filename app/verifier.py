@@ -139,11 +139,15 @@ def verify(findings, code, call):
         for i, f in enumerate(findings)
     )
 
+    focused_code = _verification_context(findings, code)
+
     result = call(
         (
-            "Inspect the following complete source code and verify each finding.\n\n"
-            "SOURCE CODE:\n"
-            f"{code}\n\n"
+            "Inspect the supplied source context and verify each finding. "
+            "The context includes numbered lines around each reported location. "
+            "If it does not establish the claim, reject the finding.\n\n"
+            "SOURCE CODE CONTEXT:\n"
+            f"{focused_code}\n\n"
             "PROPOSED FINDINGS:\n"
             f"{listed}"
         ),
