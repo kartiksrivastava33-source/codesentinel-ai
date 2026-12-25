@@ -64,6 +64,26 @@ The backend must be running for live reviews to work. The dashboard URL may stil
 
 Supported snippet languages include Python, JavaScript, TypeScript, Java, C, C++, Go, and Rust.
 
+## Project structure
+
+```text
+codesentinel-ai/
+├── app/                 # FastAPI service, review workflow, LLM gateway and guardrails
+├── mcp_servers/         # MCP tools for GitHub and static analysis
+├── evals/               # Labelled evaluation cases and evaluation runner
+├── tests/               # Automated test suite
+├── ml/                  # CodeBERT training and fine-tuning experiments
+├── docs/                # Architecture and agentic AI documentation
+├── screenshots/         # Application screenshots used in this README
+├── chrome-extension/    # Chrome extension interface
+├── extension/           # Browser extension interface
+├── dashboard.py         # Streamlit dashboard
+├── Dockerfile           # API container configuration
+├── docker-compose.yml   # Local container orchestration
+├── requirements.txt     # Python dependencies
+└── .env.example         # Example environment configuration
+```
+
 ## How it works
 
 ```mermaid
@@ -87,19 +107,11 @@ flowchart TD
 - **pip-audit:** Dependency vulnerability checks for supported pinned requirements.
 - **Secret scanning:** Lightweight pattern-based detection and redaction.
 
-## Evaluation
+## Evaluation approach
 
-A hybrid configuration was evaluated on a small, hand-labelled dataset containing **31 cases** (20 vulnerable examples and 11 safe examples).
+The project includes a labelled evaluation suite for checking vulnerability detection, false positives, and regression behaviour across static-only and LLM-enabled review modes. The evaluation cases cover security issues, correctness bugs, and safe examples.
 
-| Metric | Result |
-|---|---:|
-| Precision | **70.4%** |
-| Recall | **95.0%** |
-| F1 score | **0.809** |
-| Hybrid evaluation runtime | **8.97 seconds** |
-| Dataset | **31 labelled cases** |
-
-These are results from the local labelled evaluation, not a claim of production detection accuracy. The dataset is small, hand-labelled, and uses a line-based matching rule. False positives remain an area for improvement. Results can vary with model/provider configuration.
+Evaluation results are configuration-dependent and are kept separate from production claims. The dataset is small and hand-curated, so results should be treated as development measurements rather than a broad industry benchmark.
 
 A separate DVNA repository review was also performed. Its findings are candidate issues supported by inspected source patterns; they were not confirmed through exploitation. Batch coverage refers to processing generated batches, not guaranteed vulnerability detection.
 
