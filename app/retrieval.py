@@ -4,7 +4,7 @@ import ast
 import re
 
 
-def related_definitions(batch: str, file_summaries: list[dict], limit: int = 6000) -> str:
+def related_definitions(batch: str, file_summaries: list[dict], limit: int = 2000) -> str:
     called = set(re.findall(r"\b([A-Za-z_]\w{2,})\s*\(", batch))
     found, size = [], 0
     for item in file_summaries:
