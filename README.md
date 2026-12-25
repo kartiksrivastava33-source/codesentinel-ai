@@ -107,11 +107,24 @@ flowchart TD
 - **pip-audit:** Dependency vulnerability checks for supported pinned requirements.
 - **Secret scanning:** Lightweight pattern-based detection and redaction.
 
-## Evaluation approach
+## Evaluation results
 
-The project includes a labelled evaluation suite for checking vulnerability detection, false positives, and regression behaviour across static-only and LLM-enabled review modes. The evaluation cases cover security issues, correctness bugs, and safe examples.
+The LLM-enabled hybrid pipeline was evaluated against the project's small, hand-curated labelled test suite.
 
-Evaluation results are configuration-dependent and are kept separate from production claims. The dataset is small and hand-curated, so results should be treated as development measurements rather than a broad industry benchmark.
+| Metric | Result |
+|---|---:|
+| Precision | **69.2%** |
+| Recall | **90.0%** |
+| F1 score | **78.3%** |
+| Evaluation latency | **16.25 seconds** |
+| True positives | 18 |
+| False positives | 8 |
+| False negatives | 2 |
+| Batch coverage | 100% (1/1 batch) |
+
+**Evaluation configuration:** Gemini via LiteLLM (`gemini/gemini-3.5-flash-lite`); one verifier call; no fallback used.
+
+These are run-specific development measurements on a small, hand-curated dataset—not production accuracy or a broad industry benchmark. Results can vary with model/provider configuration and the evaluation matching rules. The evaluation suite is intended for regression measurement.
 
 A separate DVNA repository review was also performed. Its findings are candidate issues supported by inspected source patterns; they were not confirmed through exploitation. Batch coverage refers to processing generated batches, not guaranteed vulnerability detection.
 
