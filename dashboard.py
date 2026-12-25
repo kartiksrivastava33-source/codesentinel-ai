@@ -19,26 +19,24 @@ st.set_page_config(
     layout="wide",
 )
 
-# Load private backend configuration
+# Automatically load credentials from Streamlit Secrets
 try:
     API_URL = st.secrets["API_URL"].rstrip("/")
-    API_KEY = st.secrets["API_KEY"]
+    API_KEY = st.secrets["API_KEY"].strip()
+
+    if not API_URL or not API_KEY:
+        raise ValueError("Missing configuration")
+
 except Exception:
-    st.error("Backend configuration is missing. Please contact the project owner.")
+    st.error(
+        "Backend configuration is missing. "
+        "Please contact the project owner."
+    )
     st.stop()
 
-HEADERS = {"X-API-Key": API_KEY}
-
-st.title("🛡️ CodeSentinel AI")
-st.caption(
-    "AI-powered code security analysis and review "
-    "for GitHub repositories, pull requests and code snippets."
-)
-
-st.info(
-    "Paste Python or other supported code, or provide a public "
-    "GitHub repository or pull request URL to begin."
-)
+HEADERS = {
+    "X-API-Key": API_KEY
+}
 
 
 def post(path, body, timeout=600):
@@ -51,6 +49,18 @@ def post(path, body, timeout=600):
     response.raise_for_status()
     return response.json()
 
+
+st.title("🛡️ CodeSentinel AI")
+
+st.caption(
+    "AI-powered code security analysis and review "
+    "for GitHub repositories, pull requests and code snippets."
+)
+
+st.info(
+    "Paste Python or other supported code, or provide a public "
+    "GitHub repository or pull request URL to begin."
+)
 
 # Review selection
 mode = st.radio(
@@ -111,7 +121,6 @@ with st.form("review"):
         use_container_width=True,
     )
 
-
 # Submit review
 if submitted:
 
@@ -154,7 +163,6 @@ if submitted:
 
         try:
             report = post(endpoint, body)
-
             st.session_state["report"] = report
 
         except requests.HTTPError as exc:
@@ -164,7 +172,10 @@ if submitted:
             status = exc.response.status_code
 
             if status == 401:
-                st.error("Backend authentication failed.")
+                st.error(
+                    "Backend authentication failed. "
+                    "Please check the project configuration."
+                )
             elif status == 429:
                 st.error("Request limit reached. Please try again later.")
             elif status == 422:
@@ -178,7 +189,6 @@ if submitted:
                 "Could not connect to the review server. "
                 "Please try again later."
             )
-
 
 # Display report
 report = st.session_state.get("report")
@@ -201,21 +211,12 @@ st.subheader("Review results")
 
 columns = st.columns(4)
 
-columns[0].metric(
-    "Files scanned",
-    report["files_scanned"],
-)
-
-columns[1].metric(
-    "Total findings",
-    len(findings),
-)
-
+columns[0].metric("Files scanned", report["files_scanned"])
+columns[1].metric("Total findings", len(findings))
 columns[2].metric(
     "Critical + High",
     counts["critical"] + counts["high"],
 )
-
 columns[3].metric(
     "LLM tokens",
     sum(
@@ -264,7 +265,6 @@ with overview:
         "codesentinel-report.json",
         "application/json",
     )
-
 
 # Findings
 with details:
@@ -350,7 +350,6 @@ with details:
                 except requests.RequestException:
                     st.error("Could not save feedback.")
 
-
 # Run details
 with run:
 
@@ -381,4 +380,4 @@ with run:
                 st.success(result)
 
             except requests.RequestException:
-                st.error("Could not publish comments.")
+                st.error("Could not publish GitHub comments.")

@@ -23,7 +23,7 @@ _request_times = defaultdict(deque)
 @app.middleware("http")
 async def protect_api(request: Request, call_next):
     if request.url.path not in {"/health", "/docs", "/openapi.json", "/redoc"}:
-        if settings.api_key and not secrets.compare_digest(
+        if not settings.api_key or not secrets.compare_digest(
             request.headers.get("X-API-Key", ""), settings.api_key
         ):
             from fastapi.responses import JSONResponse

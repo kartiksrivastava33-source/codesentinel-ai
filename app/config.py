@@ -21,16 +21,16 @@ class Settings(BaseSettings):
     github_token: str = ""
     enable_github_comments: bool = False
 
-    # Repository limits
-    max_repo_size_mb: int = 100
-    max_files: int = 250
+   # Repository limits
+    max_repo_size_mb: int = 25
+    max_files: int = 100
     max_file_size_kb: int = 300
-    clone_timeout_seconds: int = 120
+    clone_timeout_seconds: int = 90
     workspace_dir: str = "./workspace"
 
     # API protection
     api_key: str = ""
-    requests_per_minute: int = 30
+    requests_per_minute: int = 10
 
     model_config = SettingsConfigDict(
         env_file=".env",
